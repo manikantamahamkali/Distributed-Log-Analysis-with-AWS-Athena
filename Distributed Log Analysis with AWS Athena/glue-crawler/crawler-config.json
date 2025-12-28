@@ -1,0 +1,41 @@
+{
+  "Name": "app-logs-crawler",
+  "Role": "arn:aws:iam::YOUR_ACCOUNT_ID:role/AWSGlueServiceRole",
+  "DatabaseName": "app_logs_db",
+  "Description": "Crawler for application logs stored in S3",
+  "Targets": {
+    "S3Targets": [
+      {
+        "Path": "s3://your-bucket-name/app-logs/",
+        "Exclusions": [
+          "**/_temporary/**",
+          "**/_$folder$/**"
+        ]
+      }
+    ]
+  },
+  "SchemaChangePolicy": {
+    "UpdateBehavior": "UPDATE_IN_DATABASE",
+    "DeleteBehavior": "LOG"
+  },
+  "RecrawlPolicy": {
+    "RecrawlBehavior": "CRAWL_EVERYTHING"
+  },
+  "LineageConfiguration": {
+    "CrawlerLineageSettings": {
+      "CrawlerLineageSettings": "ENABLE"
+    }
+  },
+  "Configuration": "{\"Version\":1.0,\"CrawlerOutput\":{\"Partitions\":{\"AddOrUpdateBehavior\":\"InheritFromTable\"},\"Tables\":{\"AddOrUpdateBehavior\":\"MergeNewColumns\"}}}",
+  "Classifiers": [
+    {
+      "Name": "json-classifier",
+      "JsonPath": "$[*]"
+    }
+  ],
+  "Tags": {
+    "Project": "LogAnalysis",
+    "Environment": "Production"
+  }
+}
+
